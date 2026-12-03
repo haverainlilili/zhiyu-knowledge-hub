@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>知屿 · 本地知识工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="app-header window-drag">
+    <div class="brand"><img src="/icon.svg" alt="" width="30" height="30"><span>知屿</span><span class="brand-en">KNOWLEDGE ATLAS</span></div>
+    <div class="header-middle"><span class="local-dot"></span>本地知识工作台</div>
+    <div class="header-actions"><button id="toggle-chat" class="quiet-button" aria-controls="chat-panel" aria-expanded="false">AI 对话</button><button id="directory" class="quiet-button" title="打开本地资源目录"></button><button id="settings" class="icon-button" aria-label="设置"></button><span class="avatar">知</span></div>
+  </header>
+  <div class="app-body"><main id="workspace" class="workspace">
+    <aside id="resource-panel" class="resource-panel pane">
+      <div class="panel-title"><div><span class="eyebrow">YOUR LIBRARY</span><h1>资源库 <span id="resource-total" class="count"></span></h1></div><button id="toggle-library" class="icon-button library-toggle" aria-label="收起资源栏" aria-controls="resource-panel" aria-expanded="true"></button></div>
+      <span class="library-rail-label">资源库</span>
+      <button id="add-resource" class="primary-button"></button>
+      <button id="classify-all" class="text-button classify-all">自动归类已有资源</button>
+      <label class="search"><span id="search-icon"></span><input id="search" type="search" placeholder="搜索资源或提要" aria-label="搜索资源"></label>
+      <div id="resource-groups" class="resource-groups"></div>
+      <div class="library-footer"><span id="library-status"></span><button id="show-all" class="text-button">全部资源</button><button id="show-trash" class="text-button">回收站</button></div>
+    </aside>
+    <aside id="domain-panel" class="domain-panel pane foldable">
+      <div class="pane-rail"><button class="icon-button pane-toggle" data-toggle-pane="domain" aria-controls="domain-panel"></button><span>知识领域</span></div>
+      <div class="column-heading fold-heading"><div><span class="eyebrow">EXPLORE</span><h2>知识领域</h2></div><button class="icon-button pane-toggle" data-toggle-pane="domain" aria-controls="domain-panel"></button></div>
+      <nav id="domains" aria-label="知识领域"></nav>
+      <button id="add-domain" class="add-column-button"></button>
+      <button id="manage-categories" class="add-column-button">调整分类</button>
+      <div class="column-footer">从资源到结构<br><span>让知识逐渐连接</span></div>
+    </aside>
+    <aside id="topic-panel" class="topic-panel pane foldable">
+      <div class="pane-rail"><button class="icon-button pane-toggle" data-toggle-pane="topic" aria-controls="topic-panel"></button><span>细分领域</span></div>
+      <div class="column-heading fold-heading"><div><span class="eyebrow">ZOOM IN</span><h2 id="topic-heading">细分领域</h2></div><button class="icon-button pane-toggle" data-toggle-pane="topic" aria-controls="topic-panel"></button></div>
+      <nav id="topics" aria-label="细分领域"></nav>
+      <button id="add-topic" class="add-column-button"></button>
+      <div class="topic-footer"><span class="mini-label">当前领域</span><p id="topic-footer"></p></div>
+    </aside>
+    <div id="knowledge-stage" class="knowledge-stage">
+    <section id="graph-panel" class="graph-panel pane foldable">
+      <div class="pane-rail"><button class="icon-button pane-toggle" data-toggle-pane="graph" aria-controls="graph-panel"></button><span>结构图</span></div>
+      <div class="graph-header"><div><div id="breadcrumbs" class="breadcrumbs"></div><h2 id="graph-title"></h2><p id="graph-description"></p></div><div class="graph-actions"><div class="graph-buttons"><button id="edit-graph" class="quiet-button"></button><button class="icon-button pane-toggle" data-toggle-pane="graph" aria-controls="graph-panel"></button></div><span id="graph-save-status" role="status" aria-live="polite"></span></div></div>
+      <div id="graph-canvas" class="graph-canvas" tabindex="0" aria-label="知识关系图，拖动节点调整位置，双击修改文字，拖动空白平移，滚轮缩放">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="知识关系图"></svg>
+        <div id="graph-empty" class="graph-empty" hidden><p>从你的资源开始建立知识结构</p><button class="primary-button" data-create-domain>添加知识领域</button></div>
+        <div class="graph-hint"><span id="graph-hint-icon"></span>拖动节点<span class="hint-dot">·</span>双击改文字</div>
+        <div class="graph-controls"><button id="zoom-out" aria-label="缩小"></button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="放大"></button><span class="control-divider"></span><button id="fit-graph" aria-label="适应画布" title="适应画布"></button></div>
+        <div id="node-card" class="node-card" hidden></div>
+      </div>
+      <footer class="graph-footer"><div><span class="legend-dot"></span><span id="graph-legend">知识节点</span><span class="legend-line"></span>结构关系</div><span id="graph-stats"></span></footer>
+    </section>
+    <div id="reading-divider" class="reading-divider" role="separator" aria-label="调整结构图与原文宽度" aria-orientation="vertical" tabindex="0" title="拖动调整宽度，双击恢复均衡" hidden><span></span></div>
+    <div id="readers" class="readers"></div>
+    </div>
+  </main>
+  <aside id="chat-panel" class="chat-panel foldable is-collapsed" aria-label="AI 资源库对话">
+    <div class="pane-rail"><button class="icon-button pane-toggle" data-toggle-pane="chat" aria-controls="chat-panel"></button><span>AI 对话</span></div>
+    <header class="chat-header"><div><span class="eyebrow">ASK YOUR LIBRARY</span><h2>与资料对话</h2></div><button id="close-chat" class="icon-button pane-toggle" data-toggle-pane="chat" aria-controls="chat-panel" aria-label="收起 AI 对话"></button></header>
+    <div class="chat-history-bar"><select id="chat-history" aria-label="选择历史对话"><option value="">新对话</option></select><button id="new-chat" class="icon-button" aria-label="新对话" title="新对话"></button><button id="delete-chat" class="icon-button" aria-label="删除当前对话" title="删除当前对话" disabled></button></div>
+    <div class="chat-scope"><div><button id="chat-auto" class="scope-button active" aria-pressed="true">自动检索资源库</button><button id="chat-select" class="scope-button">选择资料</button></div><div id="chat-selected" class="chat-selected"></div><p id="chat-scope-description">先查找相关正文，再根据资料回答。</p></div>
+    <div id="chat-messages" class="chat-messages" role="log" aria-label="聊天记录"></div>
+    <form id="chat-form" class="chat-composer"><div id="chat-status" role="status" aria-live="polite"></div><label for="chat-input" class="sr-only">向资源库提问</label><textarea id="chat-input" rows="3" maxlength="4000" placeholder="向资源库提问…" required></textarea><div class="chat-composer-footer"><span>⌘ / Ctrl + Enter 发送</span><button id="chat-send" class="primary-button" type="submit">发送</button></div><p>提问与相关摘录将发送到设置中的模型接口。</p></form>
+  </aside></div>
+  <div id="drop-overlay" class="drop-overlay" hidden><div><span id="drop-icon"></span><h2>把资源放进知屿</h2><p>松开即可保存文件、生成提要并归类</p></div></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

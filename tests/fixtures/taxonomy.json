@@ -1,0 +1,137 @@
+[
+  {
+    "id": "agent",
+    "name": "Agent",
+    "subtitle": "智能体系统",
+    "icon": "orbit",
+    "color": "#7c6bc4",
+    "topics": [
+      {
+        "id": "memory",
+        "name": "记忆系统",
+        "description": "从当前上下文到长期经验，理解智能体如何记住、检索与更新知识。",
+        "nodes": [
+          {
+            "id": "memory-0",
+            "label": "记忆系统",
+            "detail": "协调短期上下文、持久存储和记忆召回。",
+            "keywords": [
+              "记忆",
+              "memory",
+              "memgpt",
+              "letta"
+            ],
+            "x": 360,
+            "y": 80
+          },
+          {
+            "id": "memory-1",
+            "label": "工作记忆",
+            "detail": "当前任务状态、上下文窗口和临时推理信息。",
+            "keywords": [
+              "工作记忆",
+              "working memory",
+              "context window",
+              "上下文"
+            ],
+            "x": 155,
+            "y": 235
+          },
+          {
+            "id": "memory-2",
+            "label": "长期记忆",
+            "detail": "跨会话持久保存的信息与用户偏好。",
+            "keywords": [
+              "长期记忆",
+              "long-term",
+              "persistent memory"
+            ],
+            "x": 565,
+            "y": 235
+          },
+          {
+            "id": "memory-3",
+            "label": "情景记忆",
+            "detail": "存储经历、任务轨迹和事件序列。",
+            "keywords": [
+              "情景",
+              "episodic",
+              "轨迹",
+              "经历"
+            ],
+            "x": 155,
+            "y": 410
+          },
+          {
+            "id": "memory-4",
+            "label": "语义记忆",
+            "detail": "抽象事实、概念与稳定的知识关联。",
+            "keywords": [
+              "语义",
+              "semantic",
+              "知识存储"
+            ],
+            "x": 565,
+            "y": 410
+          },
+          {
+            "id": "memory-5",
+            "label": "检索与整合",
+            "detail": "通过相关性检索、重排序和压缩，把记忆放回上下文。",
+            "keywords": [
+              "检索",
+              "retrieval",
+              "rag",
+              "整合",
+              "consolidation"
+            ],
+            "x": 360,
+            "y": 545
+          }
+        ],
+        "edges": [
+          {
+            "from": "memory-0",
+            "to": "memory-1",
+            "label": "上下文"
+          },
+          {
+            "from": "memory-0",
+            "to": "memory-2",
+            "label": "持久化"
+          },
+          {
+            "from": "memory-1",
+            "to": "memory-3",
+            "label": "沉淀经历"
+          },
+          {
+            "from": "memory-2",
+            "to": "memory-3",
+            "label": "事件"
+          },
+          {
+            "from": "memory-2",
+            "to": "memory-4",
+            "label": "知识"
+          },
+          {
+            "from": "memory-3",
+            "to": "memory-5",
+            "label": "召回"
+          },
+          {
+            "from": "memory-4",
+            "to": "memory-5",
+            "label": "召回"
+          },
+          {
+            "from": "memory-5",
+            "to": "memory-1",
+            "label": "注入上下文"
+          }
+        ]
+      }
+    ]
+  }
+]

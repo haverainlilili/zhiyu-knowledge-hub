@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.local/
+resources/
+chats.json
+.env
+.DS_Store
